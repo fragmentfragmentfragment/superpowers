@@ -11,12 +11,12 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 
 ## When to Request Review
 
-**Mandatory:**
-- After each task in subagent-driven development
-- After completing major feature
+**Always:**
+- After each task in subagent-driven development (that skill's process depends on it)
 - Before merge to main
 
-**Optional but valuable:**
+**Worth it when the change is large or risky:**
+- After completing a major feature
 - When stuck (fresh perspective)
 - Before refactoring (baseline check)
 - After fixing complex bug

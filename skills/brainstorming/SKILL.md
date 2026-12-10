@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: "Use before building something new or changing behavior when what's wanted isn't fully settled - features, components, added functionality, or planning anything new, in software or out of it (a talk, a business, a renovation). Not needed for small, clearly specified changes."
 ---
 
 # Brainstorming
@@ -23,13 +23,14 @@ why?
   blue"). This is a quick, clear task. Do it, and say what you did.
 - **Something non-trivial is missing.** Start the conversation.
 
-Before you start implementing, you must, in order:
+Before you start implementing:
 
 1. Lay out the approaches in a message of their own, and have your
    human partner pick one (see Lay out the approaches).
-2. Write the design doc, short or full (see Size the Work).
-3. Get their approval of that doc.
-4. Invoke the superpowers:writing-plans skill.
+2. Get their approval of the design (see Size the Work).
+3. For a project, write the full design doc, get it approved, and then
+   invoke the superpowers:writing-plans skill. For a small change, the
+   design they approved in the conversation is enough: build it.
 
 If nothing is open when you write your first message and there's one
 sensible way, steps 1 to 3 happen in that message (see Your First
@@ -72,8 +73,9 @@ Move the work forward, with one of these:
   and which you'd pick. If nothing like that is open, there's one
   sensible way: end with the short design itself (the approach, a line on
   why the others don't fit, and the design in a few lines) and ask them
-  to approve it. Their approval covers the approach and the design: write
-  the short design doc as approved and go on to the plan.
+  to approve it. Their approval covers the approach and the design: for
+  a small change, build it; for a project, write the design doc as
+  approved and go on to the plan.
   Specs are often incomplete, so confirm before you build on one.
 - **They haven't:** one open question, in their own terms, about the
   biggest thing their request leaves unsettled. Say why you're asking:
@@ -213,10 +215,10 @@ how big the work is in plain words. They can override it.
 
 | Size | The design doc |
 |------|----------------|
-| A small change | a short one: what you already covered together, written down |
+| A small change | none needed: the short design they approved in the conversation is the record |
 | A project | the full written design (below) |
 
-Short or full, the design doc has an **Approaches** part: the two or
+The full design doc has an **Approaches** part: the two or
 three ways you considered building it, what each trades off, which one
 they picked, and why. They pick in the conversation, before you write
 the doc.
@@ -267,8 +269,9 @@ round of questions the check produces. Without a subagent tool, read the
 document as that builder yourself.
 
 <HARD-GATE>
-Nothing gets built until your human partner approves the design doc:
-the short one for a small change, the full one for a project.
+Nothing gets built until your human partner approves the design: the
+short one in the conversation for a small change, the full design doc
+for a project.
 Building includes writing product code, scaffolding, installing
 dependencies, creating projects, and invoking an implementation skill.
 Reading and exploring are fine.
@@ -278,8 +281,9 @@ and the gate goes with it. A spike they said yes to may be built; it
 stays labeled throwaway, and keeping what it produced is a new request
 that comes back through this gate.
 
-After the design doc is approved, the next step is the plan: invoke
-superpowers:writing-plans and no other skill.
+For a project, after the design doc is approved, the next step is the
+plan: invoke superpowers:writing-plans and no other skill. A small
+change goes straight to building.
 </HARD-GATE>
 
 ## Red Flags

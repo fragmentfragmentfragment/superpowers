@@ -15,7 +15,7 @@ You write test cases (pressure scenarios with subagents), watch them fail (basel
 
 **Core principle:** If you didn't watch an agent fail without the skill, you don't know if the skill teaches the right thing.
 
-**REQUIRED BACKGROUND:** You MUST understand superpowers:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill adapts TDD to documentation.
+**Background:** read superpowers:test-driven-development first if you haven't. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill adapts TDD to documentation.
 
 **Official guidance:** For Anthropic's official skill authoring best practices, see references/anthropic-best-practices.md. This document provides additional patterns and guidelines that complement the TDD-focused approach in this skill.
 
@@ -160,26 +160,15 @@ When: Reference material too large for inline
 
 Invoke bundled scripts through their interpreter in the prose (`bash scripts/tool.sh`, `node scripts/tool.js`), never by bare path: some harness plugin packagers strip executable bits, and a bare `scripts/tool.sh` fails there with `Permission denied`.
 
-## The Iron Law (Same as TDD)
+## The Rule (Same Idea as TDD)
 
-```
-NO SKILL WITHOUT A FAILING TEST FIRST
-```
+Test a new skill before you rely on it, and test an edit that changes what a skill asks agents to do: run the scenario without the change first, so you know the failure is real and the change fixes it.
 
-This applies to NEW skills AND EDITS to existing skills.
+Typo fixes, wording clarifications that don't change behavior, and updates to reference material don't need pressure scenarios; read them through once.
 
-Write skill before testing? Delete it. Start over.
-Edit skill without testing? Same violation.
+If you wrote the skill before testing it, don't throw it away: run the baseline scenario without it, then with it.
 
-**No exceptions:**
-- Not for "simple additions"
-- Not for "just adding a section"
-- Not for "documentation updates"
-- Don't keep untested changes as "reference"
-- Don't "adapt" while running tests
-- Delete means delete
-
-**REQUIRED BACKGROUND:** The superpowers:test-driven-development skill explains why this matters. Same principles apply to documentation.
+The superpowers:test-driven-development skill explains why watching the failure first matters. The same principle applies to documentation.
 
 ## Testing All Skill Types
 
@@ -333,20 +322,13 @@ helper1, helper2, step3, pattern4
 
 ## STOP: Before Moving to Next Skill
 
-**After writing ANY skill, you MUST STOP and complete the deployment process.**
+Finish testing a skill before you move on to an unrelated one. Closely related edits (the same fix across several skills, or a skill and its reference files) can be tested together, as long as each changed behavior has a scenario.
 
-**Do NOT:**
-- Create multiple skills in batch without testing each
-- Move to next skill before current one is verified
-- Skip testing because "batching is more efficient"
-
-**The deployment checklist below is MANDATORY for EACH skill.**
-
-Deploying untested skills = deploying untested code. It's a violation of quality standards.
+Use the checklist below for each new skill or behavior-changing edit.
 
 ## Skill Creation Checklist (TDD Adapted)
 
-**IMPORTANT: Create a todo for EACH checklist item below.**
+Create todos for the checklist items that apply.
 
 **RED Phase - Write Failing Test:**
 - [ ] Create pressure scenarios (3+ combined pressures for discipline skills)

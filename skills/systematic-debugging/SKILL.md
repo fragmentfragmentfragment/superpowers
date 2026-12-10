@@ -7,17 +7,9 @@ description: Use when encountering any bug, test failure, or unexpected behavior
 
 ## Overview
 
-**Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.
+**Core principle:** Find the root cause before attempting fixes. A fix that only hides the symptom tends to come back.
 
-**Violating the letter of this process is violating the spirit of debugging.**
-
-## The Iron Law
-
-```
-NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
-```
-
-If you haven't completed Phase 1, you cannot propose fixes.
+Don't propose a fix until you can say what causes the bug and what evidence shows it.
 
 ## When to Use
 
@@ -36,14 +28,11 @@ Use for ANY technical issue:
 - Previous fix didn't work
 - You don't fully understand the issue
 
-**Don't skip when:**
-- Issue seems simple (simple bugs have root causes too)
-- You're in a hurry (rushing guarantees rework)
-- Manager wants it fixed NOW (systematic is faster than thrashing)
+**Scale it to the bug.** When the error names the cause and the fix is obvious (a typo, a missing import at the line the error gives), confirming the cause and fixing it is the whole process. Use the full phases when the cause isn't clear, or when a first fix didn't work.
 
 ## The Four Phases
 
-You MUST complete each phase before proceeding to the next.
+The phases are a guide, not a gate. Skip the steps that add nothing for this bug (Phase 2's comparison when there's no similar working code, for example), and go back to an earlier phase when new evidence comes in.
 
 ### Phase 1: Root Cause Investigation
 
@@ -173,7 +162,7 @@ You MUST complete each phase before proceeding to the next.
    - Simplest possible reproduction
    - Automated test if possible
    - One-off test script if no framework
-   - MUST have before fixing
+   - Write it before fixing when a test can reproduce the bug; for build, config or environment failures, the failing command is the reproduction
    - Use the `superpowers:test-driven-development` skill for writing proper failing tests
 
 2. **Implement Single Fix**

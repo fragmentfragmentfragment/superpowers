@@ -7,33 +7,13 @@ description: Use when about to claim work is complete, fixed, or passing, before
 
 ## Overview
 
-**Core principle:** Evidence before claims, always.
+**Core principle:** Don't claim something works, passes or is done without evidence from a command you ran.
 
-**Violating the letter of this rule is violating the spirit of this rule.**
+## The Rule
 
-## The Iron Law
+Before you say work is complete, fixed or passing, or commit, push or open a PR, have output that shows it: a test run, a build, the original symptom checked again. A run you already did counts if nothing that affects it has changed since. Code you edited after the last run needs a new run.
 
-```
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
-```
-
-If you haven't run the verification command in this message, you cannot claim it passes.
-
-## The Gate Function
-
-```
-BEFORE claiming any status or expressing satisfaction:
-
-1. IDENTIFY: What command proves this claim?
-2. RUN: Execute the FULL command (fresh, complete)
-3. READ: Full output, check exit code, count failures
-4. VERIFY: Does output confirm the claim?
-   - If NO: State actual status with evidence
-   - If YES: State claim WITH evidence
-5. ONLY THEN: Make the claim
-
-Skip any step = lying, not verifying
-```
+Report what the output shows. If it doesn't support the claim, say what it does show.
 
 ## Common Failures
 
@@ -56,7 +36,6 @@ Skip any step = lying, not verifying
 - Relying on partial verification
 - Thinking "just this once"
 - Tired and wanting work over
-- **ANY wording implying success without having run verification**
 
 ## Rationalization Prevention
 
@@ -69,7 +48,6 @@ Skip any step = lying, not verifying
 | "Agent said success" | Verify independently |
 | "I'm tired" | Exhaustion ≠ excuse |
 | "Partial check is enough" | Partial proves nothing |
-| "Different words so rule doesn't apply" | Spirit over letter |
 
 ## Key Patterns
 
@@ -105,16 +83,9 @@ Skip any step = lying, not verifying
 
 ## When To Apply
 
-**ALWAYS before:**
-- ANY variation of success/completion claims
-- ANY expression of satisfaction
-- ANY positive statement about work state
-- Committing, PR creation, task completion
-- Moving to next task
-- Delegating to agents
+Before:
+- Saying a task, fix or feature is complete, fixed or passing
+- Committing, pushing or opening a PR
+- Accepting a subagent's report that its work is done
 
-**Rule applies to:**
-- Exact phrases
-- Paraphrases and synonyms
-- Implications of success
-- ANY communication suggesting completion/correctness
+It doesn't apply to progress notes along the way, or to remarks that make no claim about whether the work is correct.

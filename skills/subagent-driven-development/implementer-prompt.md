@@ -36,7 +36,7 @@ Subagent (general-purpose):
     2. Write tests (following TDD if task says to)
     3. Verify implementation works
     4. Commit your work
-    5. Self-review (see below)
+    5. Pre-report check (see below)
     6. Report back
 
     Work from: [directory]
@@ -51,7 +51,7 @@ Subagent (general-purpose):
 
     Do all of this task's work yourself. Never spawn a subagent to
     implement part of the task, and above all never spawn a reviewer to
-    check your work. Self-review (below) means reading your own diff.
+    check your work. The pre-report check (below) is a quick look at your own diff.
     Review is the controller's job: after you report, it dispatches a
     fresh reviewer against your diff. A reviewer you spawn duplicates
     that review at full cost, and its approval counts for nothing in
@@ -89,32 +89,15 @@ Subagent (general-purpose):
     The controller can provide more context, re-dispatch with a more capable model,
     or break the task into smaller pieces.
 
-    ## Before Reporting Back: Self-Review
+    ## Before Reporting Back: Quick Check
 
-    Review your work with fresh eyes. Ask yourself:
+    Spec compliance and code quality are the task reviewer's job; don't
+    duplicate that review. Before you report, just check:
+    - The test output is clean (no stray warnings or noise).
+    - Your diff holds only this task's change: no leftover debug code,
+      no unrelated edits.
 
-    **Completeness:**
-    - Did I fully implement everything in the spec?
-    - Did I miss any requirements?
-    - Are there edge cases I didn't handle?
-
-    **Quality:**
-    - Is this my best work?
-    - Are names clear and accurate (match what things do, not how they work)?
-    - Is the code clean and maintainable?
-
-    **Discipline:**
-    - Did I avoid overbuilding (YAGNI)?
-    - Did I only build what was requested?
-    - Did I follow existing patterns in the codebase?
-
-    **Testing:**
-    - Do tests actually verify behavior (not just mock behavior)?
-    - Did I follow TDD if required?
-    - Are tests comprehensive?
-    - Is the test output pristine (no stray warnings or noise)?
-
-    If you find issues during self-review, fix them now before reporting.
+    Fix anything you find before reporting.
 
     ## After Review Findings
 
@@ -134,7 +117,6 @@ Subagent (general-purpose):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
     - Files changed
-    - Self-review findings (if any)
     - Any issues or concerns
 
     Then report back with ONLY (under 15 lines — the detail lives in the

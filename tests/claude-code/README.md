@@ -86,7 +86,7 @@ echo "=== All tests passed ==="
 Tests skill content and requirements (~2 minutes):
 - Skill loading and accessibility
 - Workflow ordering (spec compliance before code quality)
-- Self-review requirements documented
+- Pre-report check documented (does not replace the task review)
 - Plan reading efficiency documented
 - Spec compliance reviewer skepticism documented
 - Review loops documented
@@ -102,7 +102,7 @@ Full workflow execution test (~10-30 minutes):
 - Verifies actual behaviors:
   - Plan read once at start (not per task)
   - Full task text provided in subagent prompts
-  - Subagents perform self-review before reporting
+  - Subagents check their diff before reporting
   - Spec compliance review happens before code quality
   - Spec reviewer reads code independently
   - Working implementation is produced

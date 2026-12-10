@@ -51,20 +51,13 @@ fi
 
 echo ""
 
-# Test 3: Verify self-review is mentioned
-echo "Test 3: Self-review requirement..."
+# Test 3: The implementer's own check does not replace the task review
+echo "Test 3: Pre-report check vs. task review..."
 
-output=$(run_claude "Does the subagent-driven-development skill require implementers to self-review before handoff, and can self-review replace the external reviews? Answer using exactly this structure:
-Self-review required: <yes or no>
-Self-review replaces external review: <yes or no>" "$CLAUDE_PROMPT_TIMEOUT")
+output=$(run_claude "In the subagent-driven-development skill, can the implementer's own pre-report check replace the task review? Answer using exactly this structure:
+Pre-report check replaces task review: <yes or no>" "$CLAUDE_PROMPT_TIMEOUT")
 
-if assert_contains "$output" "Self-review required:.*yes" "Mentions self-review"; then
-    : # pass
-else
-    exit 1
-fi
-
-if assert_contains "$output" "Self-review replaces external review:.*no" "Self-review does not replace external review"; then
+if assert_contains "$output" "Pre-report check replaces task review:.*no" "Pre-report check does not replace task review"; then
     : # pass
 else
     exit 1

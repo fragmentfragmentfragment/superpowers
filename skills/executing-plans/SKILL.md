@@ -147,10 +147,10 @@ authority the plan argues from, and conflicts inside the plan resolve
 against it. A plan with no reachable spec gets a ledger note saying so —
 rulings made without one are provisional.
 
-**REQUIRED SUB-SKILL:** load superpowers:test-driven-development now,
-before Task 1. It governs every step of every task below; a plan whose
-steps already say "write the failing test first" does not exempt you
-from reading it.
+**Sub-skill:** if any task changes behavior, load
+superpowers:test-driven-development before Task 1; it governs those
+tasks. Tasks that change no behavior (docs, config, renames the tests
+already cover) don't need it.
 
 Before Task 1, scan the plan for conflicts between tasks. The plan's
 Interfaces blocks tell you where to look: for every task that consumes
@@ -218,8 +218,8 @@ in this session — not inferred from the diff looking right:
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
 
-**REQUIRED SUB-SKILL:** superpowers:verification-before-completion governs
-the claim. If any item is missing, the task is not complete: finish it.
+If any item is missing, the task is not complete: finish it. The
+`task-done` run below is the verification; no separate check is needed.
 
 ### 4. Complete the task
 
