@@ -222,7 +222,7 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 | "Manual test faster" | Manual doesn't prove edge cases. You'll re-test every change. |
 | "Existing code has no tests" | You're improving it. Add tests for existing code. |
 
-## Red Flags - STOP and Start Over
+## Red Flags - STOP
 
 - Code before test
 - Test after implementation
@@ -280,7 +280,7 @@ Extract validation for multiple fields if needed.
 Before marking work complete:
 
 - [ ] Every new function/method has a test
-- [ ] Watched each test fail before implementing
+- [ ] Watched each test fail (before implementing, or with the break-and-restore proof in The Rule)
 - [ ] Each test failed for expected reason (feature missing, not typo)
 - [ ] Wrote minimal code to pass each test
 - [ ] All tests pass
@@ -288,7 +288,7 @@ Before marking work complete:
 - [ ] Tests use real code (mocks only if unavoidable)
 - [ ] Edge cases and errors covered
 
-Can't check all boxes? You skipped TDD. Start over.
+Can't check a box? Close that gap before calling the work done. For code written before its test, use the proof in The Rule.
 
 ## When Stuck
 
@@ -303,12 +303,12 @@ Can't check all boxes? You skipped TDD. Start over.
 
 Bug found? Write failing test reproducing it. Follow TDD cycle. Test proves fix and prevents regression.
 
-Never fix bugs without a test.
+Don't fix a bug without a test when a test can reproduce it. For build, config or environment failures, the failing command is the reproduction (see superpowers:systematic-debugging).
 
 ## Final Rule
 
 ```
-Production code → test exists and failed first
+Production code → test exists and was seen failing
 Otherwise → not TDD
 ```
 
