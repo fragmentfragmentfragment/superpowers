@@ -37,7 +37,7 @@ Before you start implementing:
    design they approved in the conversation is enough: build it.
 
 If nothing is open when you write your first message and there's one
-sensible way, steps 1 to 3 happen in that message (see Your First
+sensible way, steps 1 and 2 happen in that message (see Your First
 Message).
 
 If the whole change fits in a message (the actual lines you'd add or
@@ -96,8 +96,9 @@ Move the work forward, with one of these:
   sensible way: end with the short design itself (the approach, a line on
   why the others don't fit, and the design in a few lines) and ask them
   to approve it. Their approval covers the approach and the design: for
-  a small change, build it; for a project, write the design doc as
-  approved and go on to the plan.
+  a small change, build it; for a project, write the full design doc,
+  get that approved too (see The Written Design), and then go on to the
+  plan.
   Specs are often incomplete, so confirm before you build on one.
 - **They haven't:** if there's a project to read, what you find usually
   turns a loose request into specific decisions: say what you found and
@@ -125,8 +126,8 @@ brainstorming:
   out. Then "If that
   sounds right, say so and I'll run with it." If they say so, that's
   their approval of the approach and the design: for a small change,
-  build it; for a project, write the design doc as you stated it and go
-  on to the plan. If they tell you instead
+  build it; for a project, write the full design doc, get that approved
+  too, and then go on to the plan. If they tell you instead
   to skip the questions or just build it, this skill is done: state any
   significant how-it-gets-made choice (platform, language, medium) in
   one plain line, then do what they asked through the normal workflow.
